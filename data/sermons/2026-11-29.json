@@ -7,8 +7,26 @@
   "book": "시편",
   "scripturePhrase": "시편 144편 1-15절",
   "coreQuestion": "힘들고 흔들리는 삶 속에서 진짜 믿고 기댈 수 있는 대상은 무엇인가?",
-  "topics": [],
-  "shorts": [],
+  "topics": [
+    "선택",
+    "욕망",
+    "습관"
+  ],
+  "shorts": [
+    {
+      "id": "IggGF6bUKps",
+      "title": "내가 좋아하는 게 정말 좋은 걸까?",
+      "description": "좋아서 선택했는데 돌아보면 오히려 나를 힘들게 했던 것, 다들 하나쯤 있지 않나요? 오늘 이야기는 내가 끌리는 것과 진짜 나에게 좋은 것을 가려보는 법을 짚어줘요.",
+      "start": 2575,
+      "end": 2632,
+      "topics": [
+        "선택",
+        "욕망",
+        "습관"
+      ],
+      "thumb": "short-IggGF6bUKps.jpg"
+    }
+  ],
   "reels": [],
   "passages": [],
   "replay": false
