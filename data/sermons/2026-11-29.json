@@ -13,7 +13,9 @@
     "습관",
     "자존감",
     "자격지심",
-    "관계"
+    "관계",
+    "번아웃",
+    "돈걱정"
   ],
   "shorts": [
     {
@@ -43,7 +45,46 @@
       "thumb": "short-_bo9ABfnUVc.jpg"
     }
   ],
-  "reels": [],
+  "reels": [
+    {
+      "n": 1,
+      "format": "E",
+      "color": "sienna",
+      "instagram": "https://www.instagram.com/reel/DgeIv1Rycvm/",
+      "highlight": "바빠서",
+      "question": "'바빠서'는 무슨 뜻일까요",
+      "hint": "다들 그렇게 말하며 지내요",
+      "scenes": [
+        {
+          "big": "핸드폰 속 통장 보다 멈칫한 밤",
+          "small": "그 순간 마음이 철렁한 적 있잖아요",
+          "image": "reel1-2.jpg"
+        },
+        {
+          "big": "돈을 좇을수록 마음은 캄캄해진다면",
+          "small": "채워도 채워지지 않던 이유였을까요",
+          "image": "reel1-3.jpg"
+        },
+        {
+          "big": "그럼 뭘 좇아야 환해질까요",
+          "small": "나머지는, 설교에서",
+          "image": "reel1-4.jpg"
+        }
+      ],
+      "topics": [
+        "번아웃",
+        "돈걱정",
+        "불안",
+        "일상",
+        "마음건강"
+      ],
+      "word": "바빠서",
+      "meanings": [
+        "사실은 마주하기 무서워서",
+        "지금은 생각하고 싶지 않아서"
+      ]
+    }
+  ],
   "passages": [],
   "replay": false
 }
