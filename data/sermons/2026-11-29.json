@@ -83,6 +83,40 @@
         "사실은 마주하기 무서워서",
         "지금은 생각하고 싶지 않아서"
       ]
+    },
+    {
+      "n": 2,
+      "format": "F",
+      "color": "cobalt",
+      "instagram": "https://www.instagram.com/reel/DgjRJTOBIpa/",
+      "highlight": "",
+      "question": "열 명 중 다섯은 힘든 일을 혼자 이겨내려 해요",
+      "hint": "혼자 버티는 게 당연한 건 아니에요",
+      "scenes": [
+        {
+          "big": "밤새 혼자 끙끙대던 문제, 있죠",
+          "small": "누구한테도 말 못하고 삼킨 적 있잖아요",
+          "image": "reel2-2.jpg"
+        },
+        {
+          "big": "혼자 다 해내지 않아도 되는 법이 있다면",
+          "small": "누군가 묘수를 알려주는 느낌일까요",
+          "image": "reel2-3.jpg"
+        },
+        {
+          "big": "그 '묘수'는 어디서 올까요",
+          "small": "답의 나머지는 이 설교에",
+          "image": "reel2-4.jpg"
+        }
+      ],
+      "topics": [
+        "번아웃",
+        "위로",
+        "혼자",
+        "스트레스",
+        "일상"
+      ],
+      "statK": 5
     }
   ],
   "passages": [],
