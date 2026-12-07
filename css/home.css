@@ -19,6 +19,8 @@ body.home{background:var(--ivory)}
 .home .hero-gallery{height:360px}
 .home .gframe-a{width:262px;height:330px}
 .home .gframe-b{width:184px;height:152px}
+/* 가로 단체 사진: 잘리지 않게 전체를 보이고, 빈 곳은 같은 사진을 흐리게 깐다 */
+.home .gframe img.fit{object-fit:contain;background-size:cover;background-position:center}
 
 /* ---------- 말씀 — 이번 주 질문 무대 ---------- */
 .hw{background:var(--night-2);color:var(--ivory);padding:56px 0 48px;position:relative;overflow:hidden}
