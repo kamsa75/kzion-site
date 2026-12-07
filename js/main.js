@@ -155,6 +155,8 @@
         imgs[i].classList.remove('active');
         i = (i + 1) % imgs.length;
         imgs[i].classList.add('active');
+        // 가로 사진이면 갤러리에 is-wide → 큰 액자가 가로로 바뀜 (home.css)
+        if (fi === 0 && frame.parentNode) frame.parentNode.classList.toggle('is-wide', imgs[i].classList.contains('wide'));
       }, 5000 + fi * 1700);
     });
   }
