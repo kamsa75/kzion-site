@@ -7,8 +7,26 @@
   "book": "디모데전서",
   "scripturePhrase": "디모데전서 4장 11-16절",
   "coreQuestion": "약점 많고 부족한 내가 새로운 자리를 맡아도 되는지, 그리고 그 안에서 어떻게 조금씩 나아질 수 있는지",
-  "topics": [],
-  "shorts": [],
+  "topics": [
+    "자존감",
+    "자격지심",
+    "완벽주의"
+  ],
+  "shorts": [
+    {
+      "id": "Z8QZ-u_E7XA",
+      "title": "자격 없다고 느낀 적 있나요?",
+      "description": "아직 준비가 덜 된 것 같아서 선뜻 나서지 못할 때가 많습니다. 부족함을 감추지 않아도 새로운 자리에 설 수 있다는 이야기, 함께 들어보시겠어요?",
+      "start": 2767,
+      "end": 2819,
+      "topics": [
+        "자존감",
+        "자격지심",
+        "완벽주의"
+      ],
+      "thumb": "short-Z8QZ-u_E7XA.jpg"
+    }
+  ],
   "reels": [],
   "passages": [],
   "replay": false
