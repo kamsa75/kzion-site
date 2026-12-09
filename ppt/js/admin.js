@@ -197,15 +197,18 @@ const Admin = (function () {
 
     const grid = document.createElement('div');
     grid.className = 'adm-cover';
+    const filled = range.filter(n => AssetStore.srcList('thumb:' + n)[0]);   // 확대 보기에서 넘겨 볼 순서
     range.forEach(n => {
       const src = AssetStore.srcList('thumb:' + n)[0];
       const cell = document.createElement('div');
       cell.className = 'cover-cell' + (src ? '' : ' empty') + (n < curN ? ' past' : '');
       if (src) {
         const img = document.createElement('img'); img.src = src; img.alt = n + '주';
+        img.addEventListener('click', () => openThumbLightbox(filled, filled.indexOf(n), year));
         const del = document.createElement('button');
         del.className = 'thumb-del'; del.textContent = '✕';
-        del.addEventListener('click', async () => {
+        del.addEventListener('click', async (e) => {
+          e.stopPropagation();
           if (!confirm(n + '주(' + Template.sundayDate(year, n) + ') 썸네일을 삭제할까요?')) return;
           await AssetStore.remove('thumb:' + n); render();
         });
@@ -221,6 +224,51 @@ const Admin = (function () {
       grid.appendChild(cell);
     });
     box.appendChild(grid);
+  }
+
+  // 썸네일 크게 보기 + 좌우 넘기기(화살표·키보드·밀기). 모양은 생성 화면 라이트박스(.gen-lightbox)와 같음
+  function openThumbLightbox(ns, startIdx, year) {
+    if (!ns.length) return;
+    let idx = startIdx < 0 ? 0 : startIdx;
+    const ov = document.createElement('div'); ov.className = 'gen-lightbox thumb-lightbox';
+    const inner = document.createElement('div'); inner.className = 'glb-inner';
+    const cap = document.createElement('div'); cap.className = 'glb-cap';
+    const wrap = document.createElement('div'); wrap.className = 'glb-slide';
+    const img = document.createElement('img'); wrap.appendChild(img);
+    const prev = document.createElement('button'); prev.className = 'glb-nav glb-prev'; prev.textContent = '‹';
+    const next = document.createElement('button'); next.className = 'glb-nav glb-next'; next.textContent = '›';
+    const close = document.createElement('button'); close.className = 'glb-close'; close.textContent = '✕';
+    if (ns.length < 2) { prev.hidden = true; next.hidden = true; }
+
+    function show(i) {
+      idx = (i + ns.length) % ns.length;
+      const n = ns[idx];
+      img.src = AssetStore.srcList('thumb:' + n)[0]; img.alt = n + '주';
+      cap.textContent = n + '주 · ' + Template.sundayDate(year, n).slice(5) + '  (' + (idx + 1) + ' / ' + ns.length + ')';
+    }
+    function destroy() { ov.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(e) {
+      if (e.key === 'Escape') destroy();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    }
+    let x0 = null;   // 폰: 옆으로 밀어 넘기기
+    wrap.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    wrap.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    });
+    prev.addEventListener('click', e => { e.stopPropagation(); show(idx - 1); });
+    next.addEventListener('click', e => { e.stopPropagation(); show(idx + 1); });
+    close.addEventListener('click', destroy);
+    ov.addEventListener('click', destroy);
+    inner.addEventListener('click', e => e.stopPropagation());
+    inner.append(close, cap, wrap, prev, next);
+    ov.appendChild(inner);
+    document.body.appendChild(ov);
+    document.addEventListener('keydown', onKey);
+    show(idx);
   }
 
   function renderSet(key, sel) {
