@@ -669,6 +669,9 @@ body.ds-nosel, body.ds-nosel *{user-select:none !important; -webkit-user-select:
 .cover-cap{position:absolute; left:0; right:0; bottom:0; background:rgba(0,0,0,.62); color:#fff;
   font-size:10px; font-weight:700; text-align:center; padding:2px 1px; letter-spacing:-.02em;}
 .cover-cell .thumb-del{width:18px; height:18px; font-size:11px;}
+.cover-cell img{cursor:zoom-in; -webkit-tap-highlight-color:transparent;}
+.thumb-lightbox .glb-slide img{display:block; width:100%; height:auto; border-radius:6px; user-select:none; -webkit-user-drag:none;}
+.thumb-lightbox .glb-nav, .thumb-lightbox .glb-close{-webkit-tap-highlight-color:transparent; -webkit-appearance:none; appearance:none;}
 
 /* ---------- 검수: 원본 핀치 줌 ---------- */
 .zoom-wrap{
