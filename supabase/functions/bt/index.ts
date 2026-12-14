@@ -372,9 +372,23 @@ async function assignmentsFor(weekIds: string[], persist = false) {
     }
   }
 
+  // 안내위원 — 해마다 정한다(표어처럼 연도별 키 usher_2027 …, 2026-12-13).
+  //   그 해 칸에 이름이 있으면 그 이름만(1명이면 1명), 비어 있으면 기본값 usher_current.
+  //   주차의 연도로 고르므로 12월 주보에 실린 1월 줄도 새해 안내위원으로 나간다.
+  const usherKeys = ["usher_current",
+    ...new Set(weekIds.map((w) => "usher_" + w.slice(0, 4)))];
   const { data: usherMeta } = await db
-    .from("bulletin_meta").select("value").eq("key", "usher_current").maybeSingle();
-  const usherNames = ((usherMeta?.value as { names?: string[] })?.names) || [];
+    .from("bulletin_meta").select("key, value").in("key", usherKeys);
+  const usherOf: Record<string, string[]> = {};
+  (usherMeta || []).forEach((r: { key: string; value: unknown }) => {
+    const names = ((r.value as { names?: unknown })?.names);
+    usherOf[r.key] = Array.isArray(names)
+      ? names.map((n) => String(n || "").trim()).filter(Boolean) : [];
+  });
+  const usherNamesFor = (w: string) => {
+    const y = usherOf["usher_" + w.slice(0, 4)] || [];
+    return y.length ? y : (usherOf["usher_current"] || []);
+  };
 
   return weekIds.map((w) => {
     const g = (role: string) => store.get(`${w}|${role}`);
@@ -384,7 +398,7 @@ async function assignmentsFor(weekIds: string[], persist = false) {
       week: w,
       prayer: (pr && pr.assigned) || "",
       offering: (of && of.assigned) || "",
-      usher: (us && us.assigned) || usherNames.join(" "),
+      usher: (us && us.assigned) || usherNamesFor(w).join(" "),
       love_offering: (lo && lo.assigned) || "",   // 친교헌금 = 손입력(B5)
       love_service: (ls && ls.assigned) || "",
       locked: !!(pr && pr.locked),

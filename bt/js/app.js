@@ -179,7 +179,7 @@ function renderStatusCard(S) {
   const opt = [
     { ok: (S.choirSongs || []).length > 0, label: '성가대 곡', card: null },
     { ok: !!(data.praise_panel && (data.praise_panel.image_data || data.praise_panel.text)), label: '예배찬양', card: '예배찬양 (악보)' },
-    { ok: !!(data.saturday && data.saturday.sermon), label: '토요새벽 설교', card: '토요새벽예배' },
+    { ok: !!(data.saturday && data.saturday.sermon), label: saturdayName(S).replace('예배', '') + ' 설교', card: saturdayName(S) },
     { ok: !!lw0.love_offering, label: '친교헌금', card: '사랑의 나눔' },
   ];
   const optRow = el('div', 'status-opt');
@@ -497,6 +497,9 @@ function namePicker(opts) {
             opts.selected.length = 0; opts.selected.push(name);
           } else if (on) {
             opts.selected.splice(opts.selected.indexOf(name), 1);
+          } else if (opts.max && opts.selected.length >= opts.max) {
+            toast(`${opts.max}명까지 고를 수 있습니다. 먼저 한 분을 ✕로 빼 주세요.`);
+            return;
           } else {
             opts.selected.push(name);
           }
@@ -845,7 +848,7 @@ function renderPraiseCard(S) {
 function renderSaturdayCard(S) {
   const card = el('div', 'card');
   const h = el('div', 'card-h');
-  h.appendChild(el('h2', null, '토요새벽예배'));
+  h.appendChild(el('h2', null, saturdayName(S)));
   card.appendChild(h);
 
   const data = bd();
@@ -1797,6 +1800,49 @@ function mottoBlock(year) {
   return box;
 }
 
+// 안내위원 — 표어처럼 해마다 하나(usher_2027 …). 2명이 기본, 1명만 골라도 그대로 나간다.
+//   그 해 칸이 비어 있으면 기본값(usher_current)이 나간다 — 미리 가짜 이름을 넣지 않게.
+//   특정 주일만 다른 분이면 주보 화면 '예배를 섬기는 이들'에서 그 주만 바꾼다(기존 기능).
+function usherBlock(year) {
+  const box = el('div', 'motto-box');
+  box.appendChild(el('div', 'motto-h', '안내위원'));
+  const meta = STATE.meta || {};
+  const own = (meta['usher_' + year] && meta['usher_' + year].names) || [];
+  const base = (meta.usher_current && meta.usher_current.names) || [];
+  const selected = own.slice();
+
+  const pv = el('div', 'motto-pv');
+  const paint = () => {
+    if (selected.length) {
+      pv.textContent = `${year}년 주보: ${selected.join(' ')}`;
+      pv.classList.remove('is-empty');
+    } else {
+      pv.textContent = base.length
+        ? `비워 두면 지금 안내위원(${base.join(' ')})이 그대로 나갑니다.`
+        : '비어 있습니다. 명단에서 골라 주세요.';
+      pv.classList.add('is-empty');
+    }
+  };
+  const save = () => {
+    const value = { names: selected.slice() };
+    STATE.meta = STATE.meta || {};
+    STATE.meta['usher_' + year] = value;
+    markSaving();
+    BT_API.call('saveMeta', { key: 'usher_' + year, value })
+      .then(() => { EVENTS_DIRTY = true; markSaved(); })
+      .catch((err) => toast('안내위원 저장 실패: ' + (err.message || '')));
+  };
+  box.appendChild(namePicker({
+    selected, max: 2,
+    placeholder: `${year}년 안내위원 (2명까지 · 1명도 됩니다)`,
+    onChange: () => { paint(); save(); },
+  }));
+  box.appendChild(el('div', 'motto-cap', '주보에는 이렇게 나갑니다'));
+  box.appendChild(pv);
+  paint();
+  return box;
+}
+
 function renderEvents() {
   const body = $('#bt-body');
   body.innerHTML = '';
@@ -1825,6 +1871,7 @@ function renderEvents() {
   });
   card.appendChild(yrow);
   card.appendChild(mottoBlock(EVENTS_YEAR));
+  card.appendChild(usherBlock(EVENTS_YEAR));
 
   const list = el('div', 'evm-list');
   const rows = (EVENTS || [])
@@ -2128,7 +2175,7 @@ async function resetWeek() {
   const ok = confirm(
     '이 주에 직접 고친 내용을 모두 지우고 자동 계산값(원본)으로 되돌립니다.\n\n'
     + '· 예배순서에서 고친 값 · 교회소식 수정 · 성찬식 추가/뺌\n'
-    + '· 헌금 · 사랑의 나눔 · 토요새벽 · 예배찬양 등 직접 입력분\n'
+    + '· 헌금 · 사랑의 나눔 · 토요예배 · 예배찬양 등 직접 입력분\n'
     + '· 이 주에 바꾼 담당자(기도·안내·봉헌위원)\n\n'
     + '되돌릴까요?');
   if (!ok) return;

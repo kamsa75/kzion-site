@@ -438,7 +438,7 @@ function panelWeeklyInfo(S) {
   const love = S.loveWindow || [];
 
   // 토요새벽예배 (제일 위) — 날짜 자동, 설교 본문·담당자
-  groups.appendChild(buildGroup('토요새벽예배', (g) => {
+  groups.appendChild(buildGroup(saturdayName(S), (g) => {
     const sat = (S.bulletin && S.bulletin.saturday) || {};
     const satBox = PE('div', 'p-sat');
     const date = (sat.date && sat.date.trim()) || (saturdayOf(S) + ' 오전 7시');
