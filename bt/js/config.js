@@ -181,6 +181,12 @@ function saturdayOf(S) {
   const [, m, d] = sat.split('-').map(Number);
   return `${m}월 ${d}일`;
 }
+// 토요 예배 이름 — 2027 교회일람부터 '토요예배'(2026-12-13 결정). 주보 날짜(주일) 기준이라
+//   2026년 주보는 끝까지 '토요새벽예배', 2027-01-03 주보부터 '토요예배'. 편집칸·인쇄 공용.
+function saturdayName(S) {
+  const y = Number(String((S && S.weekId) || '').slice(0, 4));
+  return y >= 2027 ? '토요예배' : '토요새벽예배';
+}
 // 섬기는 사람들 — 그 주에 못 박아 둔 기록이 있으면 그것을 쓴다(지난 주보가 나중에 안 바뀌게).
 //   서버가 주보를 열 때 그 주 기록을 만들어 staffPanel로 실어 보낸다. 없으면 현재 값으로 폴백.
 function staffRows(S) {
