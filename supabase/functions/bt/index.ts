@@ -477,7 +477,9 @@ Deno.serve(async (req) => {
       //  · 이번 주·앞으로 → 늘 현재 값으로 갱신 (명단을 고치면 바로 반영)
       //  · 지난 주       → 기록이 없을 때 한 번만 박아두고, 이후로는 절대 안 바뀜
       const staffKey = `staff_${weekId}`;
-      const curStaff = metaMap["staff_panel"] || null;
+      // 그 해 것(staff_panel_2027 …)이 있으면 그것, 없으면 기본 staff_panel (2026-12-13, B20)
+      //   시무장로처럼 해가 바뀌며 달라지는 줄을 미리 적어 두면 1/3 주보부터 저절로 바뀐다
+      const curStaff = metaMap["staff_panel_" + weekId.slice(0, 4)] || metaMap["staff_panel"] || null;
       let staffPanel = metaMap[staffKey] || null;
       if (curStaff) {
         if (weekId >= currentWeekId()) {
