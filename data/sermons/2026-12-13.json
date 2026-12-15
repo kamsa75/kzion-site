@@ -7,8 +7,26 @@
   "book": "이사야",
   "scripturePhrase": "이사야 46장 3-4절",
   "coreQuestion": "내 삶을 지금까지 붙들어온 손길을 기억하면, 오늘의 불안이 달라질 수 있을까?",
-  "topics": [],
-  "shorts": [],
+  "topics": [
+    "외로움",
+    "불안",
+    "위로"
+  ],
+  "shorts": [
+    {
+      "id": "YKU7S5sObMI",
+      "title": "당신을 붙잡아 주는 건 뭘까?",
+      "description": "아무것도 하지 못했던 순간에도 누군가 나를 안고 있었다면 믿어지시나요? 내가 몰랐던 순간까지 붙잡아 온 손길 이야기를 이 설교에서 확인해보실 수 있어요.",
+      "start": 3001,
+      "end": 3042,
+      "topics": [
+        "외로움",
+        "불안",
+        "위로"
+      ],
+      "thumb": "short-YKU7S5sObMI.jpg"
+    }
+  ],
   "reels": [],
   "passages": [],
   "replay": false
