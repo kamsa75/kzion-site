@@ -14,7 +14,8 @@
     "번아웃",
     "위로",
     "무기력",
-    "자기계발"
+    "자기계발",
+    "미루기"
   ],
   "shorts": [
     {
@@ -57,7 +58,48 @@
       "thumb": "short-fuPYG6vIvpY.jpg"
     }
   ],
-  "reels": [],
+  "reels": [
+    {
+      "n": 1,
+      "format": "A",
+      "color": "amber",
+      "instagram": "https://www.instagram.com/reel/DhCK3YJATgm/",
+      "highlight": "",
+      "question": "요즘 이런 적 있나요?",
+      "hint": "",
+      "scenes": [
+        {
+          "big": "미루고 미루다 못 낸 지원서, 있죠",
+          "small": "완벽해지면 하려고 했는데",
+          "image": "reel1-2.jpg"
+        },
+        {
+          "big": "완벽한 사람은 원래 없대요",
+          "small": "그런데도 쓰임받을 수 있대요",
+          "image": "reel1-3.jpg"
+        },
+        {
+          "big": "부족해도 쓰임이 될 수 있다면",
+          "small": "나머지는, 설교에서",
+          "image": "reel1-4.jpg"
+        }
+      ],
+      "topics": [
+        "자존감",
+        "완벽주의",
+        "미루기",
+        "자기의심",
+        "자격지심"
+      ],
+      "items": [
+        "나는 아직 부족하다고 느낌",
+        "완벽해지면 시작하려고 미룸",
+        "실수하면 '역시 난 안돼'",
+        "약한 모습 들킬까 봐 숨김"
+      ],
+      "threshold": 2
+    }
+  ],
   "passages": [],
   "replay": false
 }
