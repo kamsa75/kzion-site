@@ -14,7 +14,8 @@
     "노후",
     "자존감",
     "건강",
-    "회복"
+    "회복",
+    "번아웃"
   ],
   "shorts": [
     {
@@ -57,7 +58,46 @@
       "thumb": "short-Kn40rIynrVI.jpg"
     }
   ],
-  "reels": [],
+  "reels": [
+    {
+      "n": 1,
+      "format": "C",
+      "color": "mint",
+      "instagram": "https://www.instagram.com/reel/DhUMG0COm3n/",
+      "highlight": "",
+      "question": "오늘 여기까지 온 건 왜일까요?",
+      "hint": "고른 것에 따라 오늘이 다르게 보일 수 있어요",
+      "scenes": [
+        {
+          "big": "다 내가 해냈다 싶은 날, 있죠",
+          "small": "뿌듯한 마음 뒤에 숨은 피곤함, 아시죠",
+          "image": "reel1-2.jpg"
+        },
+        {
+          "big": "'내가 다 했다'는 착각, 사실은",
+          "small": "처음부터 함께한 손을 못 봤을 뿐일 수 있어요",
+          "image": "reel1-3.jpg"
+        },
+        {
+          "big": "그 손을 보는 눈은\n어떻게 열릴까요?",
+          "small": "답의 나머지는 이 설교에",
+          "image": "reel1-4.jpg"
+        }
+      ],
+      "topics": [
+        "번아웃",
+        "자존감",
+        "위로",
+        "불안",
+        "일상"
+      ],
+      "options": [
+        "내 노력 덕분이죠",
+        "그냥 운이 좋았죠",
+        "잘 모르겠어요"
+      ]
+    }
+  ],
   "passages": [],
   "replay": false
 }
