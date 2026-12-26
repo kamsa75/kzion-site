@@ -96,6 +96,41 @@
         "그냥 운이 좋았죠",
         "잘 모르겠어요"
       ]
+    },
+    {
+      "n": 2,
+      "format": "B",
+      "color": "teal",
+      "instagram": "https://www.instagram.com/reel/DhZWH1_sECt/",
+      "highlight": "완전히 포기한",
+      "question": "나를 완전히 포기한 사람, 있을까요?",
+      "hint": "나만 애쓰는 것 같은 날, 있잖아요",
+      "scenes": [
+        {
+          "big": "다 놓고 싶은 밤, 있잖아요",
+          "small": "누구에게도 말 못하고 혼자 삼키는 밤이요",
+          "image": "reel2-2.jpg"
+        },
+        {
+          "big": "'완전히 포기' 그런 건 없다고",
+          "small": "단 한 순간도 눈을 떼지 않았다는 말이에요",
+          "image": "reel2-3.jpg"
+        },
+        {
+          "big": "그 눈이 지금도\n나를 보고 있다면?",
+          "small": "나머지는 이 설교에",
+          "image": "reel2-4.jpg"
+        }
+      ],
+      "topics": [
+        "지침",
+        "위로",
+        "불안",
+        "관계",
+        "일상"
+      ],
+      "cover": "reel2-1.jpg",
+      "options": []
     }
   ],
   "passages": [],
