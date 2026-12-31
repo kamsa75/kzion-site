@@ -11,7 +11,9 @@
     "번아웃",
     "지침",
     "삶의의미",
-    "관계"
+    "관계",
+    "열심히",
+    "자존감"
   ],
   "shorts": [
     {
@@ -41,7 +43,47 @@
       "thumb": "short-UnG5W_b6USs.jpg"
     }
   ],
-  "reels": [],
+  "reels": [
+    {
+      "n": 1,
+      "format": "E",
+      "color": "sienna",
+      "instagram": "https://www.instagram.com/reel/DhmOwSZoDmM/",
+      "highlight": "열심히",
+      "question": "'열심히'는 무슨 뜻일까요",
+      "hint": "말하지 않아도 다 알죠",
+      "scenes": [
+        {
+          "big": "퇴근길에 '오늘도 버텼다' 싶은 날",
+          "small": "몸은 멈췄는데 마음은 못 쉬고",
+          "image": "reel1-2.jpg"
+        },
+        {
+          "big": "그 수고, 헛되지 않다고 해요",
+          "small": "사라질 줄 알았던 땀이 남는다고",
+          "image": "reel1-3.jpg"
+        },
+        {
+          "big": "왜 사라지지 않는다는 걸까요",
+          "small": "답의 나머지는 이 설교에",
+          "image": "reel1-4.jpg"
+        }
+      ],
+      "topics": [
+        "번아웃",
+        "지침",
+        "열심히",
+        "자존감",
+        "삶의의미"
+      ],
+      "word": "열심히",
+      "meanings": [
+        "사실은 많이 지쳤다는 말",
+        "멈추면 안 될 것 같은 마음",
+        "쉬어도 눈치 보인다는 뜻"
+      ]
+    }
+  ],
   "passages": [],
   "replay": false
 }
